@@ -1,0 +1,342 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+    background-color: #222;
+    color: #f4f4f4;
+}
+
+/* Header */
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin-bottom: 1rem;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+nav button {
+    background-color: #45a049;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav button:hover {
+    background-color: #3e8e41;
+}
+
+#darkModeToggle {
+    background-color: #555;
+}
+
+#darkModeToggle:hover {
+    background-color: #444;
+}
+
+/* Main content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+section {
+    display: none;
+    margin-bottom: 2rem;
+}
+
+section.active {
+    display: block;
+}
+
+h2 {
+    color: #4CAF50;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #4CAF50;
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #4CAF50;
+}
+
+/* Algorithms section */
+#algorithmTabs {
+    display: flex;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.tab-button {
+    background-color: #f1f1f1;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 4px 4px 0 0;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode .tab-button {
+    background-color: #333;
+    color: #f4f4f4;
+}
+
+.tab-button.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.algorithm-section {
+    display: none;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+body.dark-mode .algorithm-section {
+    background-color: #333;
+}
+
+.algorithm-section.active {
+    display: block;
+}
+
+.visualization {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.memory-block {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #e0e0e0;
+    min-width: 60px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.memory-block.allocated {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.memory-block.fragment {
+    background-color: #ff9800;
+}
+
+/* Simulation section */
+.simulation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+body.dark-mode .simulation-controls {
+    background-color: #333;
+}
+
+.simulation-controls label {
+    font-weight: bold;
+}
+
+.simulation-controls input,
+.simulation-controls select {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.simulation-controls button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.simulation-controls button:hover {
+    background-color: #45a049;
+}
+
+#simulationResults {
+    padding: 1rem;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+body.dark-mode #simulationResults {
+    background-color: #333;
+}
+
+#allocationTable {
+    margin-bottom: 1rem;
+}
+
+.allocation-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    border-bottom: 1px solid #ddd;
+}
+
+#memoryVisualization {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Comparison table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+body.dark-mode table {
+    background-color: #333;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+}
+
+/* Quiz section */
+#quizContainer {
+    padding: 1rem;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+body.dark-mode #quizContainer {
+    background-color: #333;
+}
+
+#optionsContainer {
+    margin: 1rem 0;
+}
+
+.quiz-option {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    background-color: #f1f1f1;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode .quiz-option {
+    background-color: #444;
+}
+
+.quiz-option:hover {
+    background-color: #e0e0e0;
+}
+
+body.dark-mode .quiz-option:hover {
+    background-color: #555;
+}
+
+.quiz-option.selected {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#scoreContainer {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes allocate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.memory-block.allocated {
+    animation: allocate 0.5s ease-in-out;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+    
+    .simulation-controls {
+        gap: 0.5rem;
+    }
+    
+    .visualization {
+        flex-direction: column;
+    }
+    
+    .memory-block {
+        min-width: 100%;
+    }
+    
+    table {
+        font-size: 0.8rem;
+    }
+    
+    th, td {
+        padding: 0.5rem;
+    }
+}

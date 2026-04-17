@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Storage Allocation Algorithms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Dynamic Storage Allocation Algorithms</h1>
+        <nav>
+            <button onclick="showSection('home')">Home</button>
+            <button onclick="showSection('algorithms')">Algorithms</button>
+            <button onclick="showSection('simulation')">Simulation</button>
+            <button onclick="showSection('comparison')">Comparison</button>
+            <button onclick="showSection('quiz')">Quiz</button>
+            <button id="darkModeToggle">Toggle Dark Mode</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="active">
+            <h2>Welcome to Dynamic Storage Allocation</h2>
+            <p>Dynamic Storage Allocation is a crucial aspect of memory management in Operating Systems. It involves allocating memory to processes from a pool of available memory blocks. This website explores various algorithms used for this purpose, including First Fit, Best Fit, Worst Fit, and Next Fit.</p>
+            <p>Use the navigation above to explore different sections of the website.</p>
+        </section>
+
+        <section id="algorithms">
+            <h2>Memory Allocation Algorithms</h2>
+            <div id="algorithmTabs">
+                <button class="tab-button active" onclick="showAlgorithm('first-fit')">First Fit</button>
+                <button class="tab-button" onclick="showAlgorithm('best-fit')">Best Fit</button>
+                <button class="tab-button" onclick="showAlgorithm('worst-fit')">Worst Fit</button>
+                <button class="tab-button" onclick="showAlgorithm('next-fit')">Next Fit</button>
+            </div>
+            <div id="algorithmContent">
+                <div id="first-fit" class="algorithm-section active">
+                    <h3>First Fit Algorithm</h3>
+                    <p><strong>Definition:</strong> The First Fit algorithm allocates the first memory block that is large enough to accommodate the process.</p>
+                    <h4>Step-by-step explanation:</h4>
+                    <ol>
+                        <li>Start from the beginning of the memory list.</li>
+                        <li>Find the first block that is large enough for the process.</li>
+                        <li>Allocate the process to that block.</li>
+                        <li>Update the remaining size of the block.</li>
+                        <li>Repeat for the next process.</li>
+                    </ol>
+                    <h4>Example:</h4>
+                    <p>Memory blocks: 100, 500, 200, 300, 600</p>
+                    <p>Processes: 212, 417, 112, 426</p>
+                    <div class="visualization" id="first-fit-viz"></div>
+                </div>
+                <div id="best-fit" class="algorithm-section">
+                    <h3>Best Fit Algorithm</h3>
+                    <p><strong>Definition:</strong> The Best Fit algorithm allocates the smallest memory block that is large enough to accommodate the process.</p>
+                    <h4>Step-by-step explanation:</h4>
+                    <ol>
+                        <li>Search through all available blocks.</li>
+                        <li>Find the block with the smallest size that can fit the process.</li>
+                        <li>Allocate the process to that block.</li>
+                        <li>Update the remaining size of the block.</li>
+                        <li>Repeat for the next process.</li>
+                    </ol>
+                    <h4>Example:</h4>
+                    <p>Memory blocks: 100, 500, 200, 300, 600</p>
+                    <p>Processes: 212, 417, 112, 426</p>
+                    <div class="visualization" id="best-fit-viz"></div>
+                </div>
+                <div id="worst-fit" class="algorithm-section">
+                    <h3>Worst Fit Algorithm</h3>
+                    <p><strong>Definition:</strong> The Worst Fit algorithm allocates the largest memory block available to accommodate the process.</p>
+                    <h4>Step-by-step explanation:</h4>
+                    <ol>
+                        <li>Search through all available blocks.</li>
+                        <li>Find the largest block that can fit the process.</li>
+                        <li>Allocate the process to that block.</li>
+                        <li>Update the remaining size of the block.</li>
+                        <li>Repeat for the next process.</li>
+                    </ol>
+                    <h4>Example:</h4>
+                    <p>Memory blocks: 100, 500, 200, 300, 600</p>
+                    <p>Processes: 212, 417, 112, 426</p>
+                    <div class="visualization" id="worst-fit-viz"></div>
+                </div>
+                <div id="next-fit" class="algorithm-section">
+                    <h3>Next Fit Algorithm</h3>
+                    <p><strong>Definition:</strong> The Next Fit algorithm starts searching from where the last allocation was made and allocates the next block that fits.</p>
+                    <h4>Step-by-step explanation:</h4>
+                    <ol>
+                        <li>Start from the last allocation position.</li>
+                        <li>Find the next block that is large enough for the process.</li>
+                        <li>Allocate the process to that block.</li>
+                        <li>Update the remaining size of the block and set this as the new starting point.</li>
+                        <li>Repeat for the next process.</li>
+                    </ol>
+                    <h4>Example:</h4>
+                    <p>Memory blocks: 100, 500, 200, 300, 600</p>
+                    <p>Processes: 212, 417, 112, 426</p>
+                    <div class="visualization" id="next-fit-viz"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulation">
+            <h2>Simulation</h2>
+            <div class="simulation-controls">
+                <label for="memoryBlocks">Memory Block Sizes (comma-separated):</label>
+                <input type="text" id="memoryBlocks" placeholder="e.g., 100,500,200,300,600">
+                
+                <label for="processSizes">Process Sizes (comma-separated):</label>
+                <input type="text" id="processSizes" placeholder="e.g., 212,417,112,426">
+                
+                <label for="algorithmSelect">Select Algorithm:</label>
+                <select id="algorithmSelect">
+                    <option value="first-fit">First Fit</option>
+                    <option value="best-fit">Best Fit</option>
+                    <option value="worst-fit">Worst Fit</option>
+                    <option value="next-fit">Next Fit</option>
+                </select>
+                
+                <button id="runSimulation">Run Simulation</button>
+                <button id="resetSimulation">Reset</button>
+            </div>
+            <div id="simulationResults">
+                <h3>Results</h3>
+                <div id="allocationTable"></div>
+                <div id="memoryVisualization"></div>
+            </div>
+        </section>
+
+        <section id="comparison">
+            <h2>Algorithm Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Efficiency</th>
+                        <th>Fragmentation</th>
+                        <th>Speed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>First Fit</td>
+                        <td>Good</td>
+                        <td>Moderate external fragmentation</td>
+                        <td>Fast</td>
+                    </tr>
+                    <tr>
+                        <td>Best Fit</td>
+                        <td>Better</td>
+                        <td>Less external fragmentation</td>
+                        <td>Slower</td>
+                    </tr>
+                    <tr>
+                        <td>Worst Fit</td>
+                        <td>Good</td>
+                        <td>More external fragmentation</td>
+                        <td>Slower</td>
+                    </tr>
+                    <tr>
+                        <td>Next Fit</td>
+                        <td>Good</td>
+                        <td>Moderate external fragmentation</td>
+                        <td>Fast</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="quiz">
+            <h2>Quiz</h2>
+            <div id="quizContainer">
+                <div id="questionContainer"></div>
+                <div id="optionsContainer"></div>
+                <button id="nextQuestion">Next Question</button>
+                <div id="scoreContainer"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
